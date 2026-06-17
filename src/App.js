@@ -1,24 +1,48 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Login from "./components/auth/Login";
+import Register from "./components/auth/Register";
+import Dashboard from "./pages/Dashboard";
+
+import AskQuestion from "./components/questions/AskQuestion";
+import QuestionList from "./components/questions/QuestionList";
+import QuestionDetail from "./components/questions/QuestionDetail";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+import ChatLayout from "./components/chat/ChatLayout";
+import AdminDashboard from "./components/admin/AdminDashboard";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+       
+        <Route path="/ask" element={<AskQuestion />} />
+
+        <Route path="/questions/:id" element={<QuestionDetail />} />
+        <Route
+  path="/dashboard"
+  element={
+    <ProtectedRoute>
+      <Dashboard />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/questions"
+  element={
+    <ProtectedRoute>
+      <QuestionList />
+    </ProtectedRoute>
+  }
+/>
+        <Route path="/chat" element={<ChatLayout />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
